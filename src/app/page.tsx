@@ -8,10 +8,9 @@ import {
   FaGithub,
   FaMapMarkerAlt,
   FaPhone,
-  FaLaptopCode,
+  FaShieldAlt,
 } from "react-icons/fa";
 import ProjectItem from "./components/ProjectItem";
-import EducationCard from "./components/EducationCard";
 import Link from "next/link";
 import ContactCard from "./components/ContactCard";
 import Navigation from "./components/Navigation";
@@ -20,6 +19,22 @@ import Footer from "./components/Footer";
 import PageWrapper from "./components/PageWrapper";
 import { projects } from "./lib/projects";
 import { categoryLabels, skillCategories, skillIcons } from "./lib/skill-categories";
+
+// Projects with security relevance are shown first. Anything not listed keeps its original order after these.
+const PROJECT_PRIORITY = ["Java Blockchain", "Line Trainer", "Voronoi"];
+
+const projectRank = (title: string) => {
+  const index = PROJECT_PRIORITY.findIndex((name) => title.includes(name));
+  return index === -1 ? PROJECT_PRIORITY.length : index;
+};
+
+// Add `src` for CySA+ once you have the badge image in /public (for example "/CySAPlusLogoCertifiedCE.png").
+const certifications: { label: string; focus: string; src?: string; newest?: boolean }[] = [
+  { label: "CompTIA CySA+", focus: "Threat detection, analysis and incident response", newest: true },
+  { label: "CompTIA Security+", focus: "Core security concepts and controls", src: "/SecurityPlusLogoCertifiedCE.png" },
+  { label: "CompTIA Network+", focus: "Networking and troubleshooting", src: "/NetworkPlusLogoCertifiedCE.png" },
+  { label: "CompTIA A+", focus: "IT support and hardware fundamentals", src: "/AplusCertifiedCE.png" },
+];
 
 const Home = () => {
   const [activeTab, setActiveTab] = useState("all");
@@ -37,10 +52,8 @@ const Home = () => {
 
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
 
-    // Apply on mount
     applyTheme(mq.matches);
 
-    // Re-apply whenever the OS setting changes
     const onChange = (e: MediaQueryListEvent) => applyTheme(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -55,14 +68,15 @@ const Home = () => {
     return () => window.removeEventListener("pagewrapper:scroll", onWrapperScroll);
   }, []);
 
-  const filteredProjects =
+  const filteredProjects = (
     activeTab === "all"
-      ? projects
+      ? [...projects]
       : projects.filter(
         (project) =>
           project.category === activeTab ||
           (activeTab === "featured" && project.featured)
-      );
+      )
+  ).sort((a, b) => projectRank(a.title) - projectRank(b.title));
 
   const scrollToTop = () => {
     const scrollEl = document.querySelector("[data-scroll-container]") as HTMLElement;
@@ -96,7 +110,7 @@ const Home = () => {
                   className="text-xl md:text-2xl font-medium"
                   style={{ color: "var(--md-sys-color-on-surface-variant)" }}
                 >
-                  Software Engineer & Full Stack Developer
+                  SOC Analyst & IT Security Specialist
                 </p>
               </div>
 
@@ -104,21 +118,23 @@ const Home = () => {
                 className="leading-relaxed text-lg"
                 style={{ color: "var(--md-sys-color-on-surface-variant)" }}
               >
-                I create elegant, efficient, and user-centric software solutions.
-                I specialize in building robust web applications and mobile
-                experiences that combine technical excellence with intuitive design.
+                CompTIA CySA+ certified and focused on security operations. I bring
+                hands-on IT support and network troubleshooting experience, a
+                methodical approach to investigation and documentation, and a
+                developer&apos;s understanding of how authentication, access control
+                and data handling fail in real applications.
               </p>
 
               <div className="flex flex-wrap gap-5 pt-6">
                 <a
-                  href="#projects"
+                  href="#education"
                   className="px-8 py-3 font-medium hover:shadow-lg transition-all duration-300 flex items-center rounded-sm"
                   style={{
                     backgroundColor: "var(--md-sys-color-primary)",
                     color: "var(--md-sys-color-on-primary)",
                   }}
                 >
-                  <FaLaptopCode className="mr-2" /> View Projects
+                  <FaShieldAlt className="mr-2" /> View Certifications
                 </a>
                 <a
                   href="#contact"
@@ -157,9 +173,9 @@ const Home = () => {
                 style={{ borderColor: "var(--md-sys-color-outline-variant)" }}
               >
                 {[
+                  { value: "4", label: "CompTIA Certifications" },
+                  { value: "CySA+", label: "Newly Certified" },
                   { value: "9+", label: "Years Coding" },
-                  { value: "23+", label: "Projects" },
-                  { value: "3", label: "Certifications" },
                 ].map(({ value, label }) => (
                   <div key={label} className="text-center">
                     <h3
@@ -180,60 +196,126 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Skills Section */}
-          <div id="skills" className="py-20 relative">
+          {/* Certifications + Skills */}
+          <div className="py-20 relative w-full">
             <div
-              className="absolute inset-0 -z-10 skew-y-3 transform-gpu"
+              className="absolute inset-0 -z-10 -skew-y-3 transform-gpu"
               style={{ backgroundColor: "var(--md-sys-color-surface-container-low)" }}
             ></div>
-            <div>
-              <SectionHeading>Technical Expertise</SectionHeading>
-              <div className="space-y-6 mt-8">
-                {Object.keys(skillCategories).map((category) => (
-                  <div key={category}>
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="text-xl" style={{ color: "var(--md-sys-color-primary)" }}>
-                        {skillIcons[category]}
-                      </div>
-                      <h3
-                        className="text-xl font-semibold"
-                        style={{ color: "var(--md-sys-color-on-surface)" }}
-                      >
-                        {categoryLabels[category]}
-                      </h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {skillCategories[category].map((skill) => (
-                        <span
-                          key={skill.name}
-                          className="px-3 py-1 rounded-sm text-sm transition-colors duration-200 cursor-default"
+            <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+              {/* Certifications (id kept as "education" so existing nav links still work) */}
+              <div id="education" className="lg:col-span-2">
+                <SectionHeading>Certifications</SectionHeading>
+                <div className="mt-8 space-y-3">
+                  {certifications.map(({ src, label, focus, newest }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-4 p-4 rounded-sm border transition-shadow duration-300 hover:shadow-md"
+                      style={{
+                        backgroundColor: "var(--md-sys-color-surface-container)",
+                        borderColor: newest
+                          ? "var(--md-sys-color-primary)"
+                          : "var(--md-sys-color-outline-variant)",
+                      }}
+                    >
+                      {src ? (
+                        <Image src={src} alt={`${label} Badge`} width={48} height={48} className="shrink-0" />
+                      ) : (
+                        <div
+                          className="w-12 h-12 shrink-0 flex items-center justify-center rounded-sm text-xl"
                           style={{
-                            backgroundColor: "var(--md-sys-color-surface-container)",
-                            color: "var(--md-sys-color-on-surface-variant)",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = "var(--md-sys-color-secondary-container)";
-                            e.currentTarget.style.color = "var(--md-sys-color-on-secondary-container)";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor = "var(--md-sys-color-surface-container)";
-                            e.currentTarget.style.color = "var(--md-sys-color-on-surface-variant)";
+                            backgroundColor: "var(--md-sys-color-primary-container)",
+                            color: "var(--md-sys-color-on-primary-container)",
                           }}
                         >
-                          {skill.name}
+                          <FaShieldAlt />
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold" style={{ color: "var(--md-sys-color-on-surface)" }}>
+                          {label}
+                        </p>
+                        <p className="text-sm" style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+                          {focus}
+                        </p>
+                      </div>
+                      {newest && (
+                        <span
+                          className="text-xs font-medium px-2 py-1 rounded-sm shrink-0"
+                          style={{
+                            backgroundColor: "var(--md-sys-color-primary)",
+                            color: "var(--md-sys-color-on-primary)",
+                          }}
+                        >
+                          New
                         </span>
-                      ))}
+                      )}
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              </div>
+
+              {/* Skills */}
+              <div id="skills" className="lg:col-span-3">
+                <SectionHeading>Technical Expertise</SectionHeading>
+                <div className="space-y-6 mt-8">
+                  {Object.keys(skillCategories).map((category) => (
+                    <div key={category}>
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="text-xl" style={{ color: "var(--md-sys-color-primary)" }}>
+                          {skillIcons[category]}
+                        </div>
+                        <h3
+                          className="text-xl font-semibold"
+                          style={{ color: "var(--md-sys-color-on-surface)" }}
+                        >
+                          {categoryLabels[category]}
+                        </h3>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {skillCategories[category].map((skill) => (
+                          <span
+                            key={skill.name}
+                            className="px-3 py-1 rounded-sm text-sm transition-colors duration-200 cursor-default"
+                            style={{
+                              backgroundColor: "var(--md-sys-color-surface-container)",
+                              color: "var(--md-sys-color-on-surface-variant)",
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.backgroundColor = "var(--md-sys-color-secondary-container)";
+                              e.currentTarget.style.color = "var(--md-sys-color-on-secondary-container)";
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.backgroundColor = "var(--md-sys-color-surface-container)";
+                              e.currentTarget.style.color = "var(--md-sys-color-on-surface-variant)";
+                            }}
+                          >
+                            {skill.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
           {/* Projects Section */}
-          <div id="projects" className="py-24">
+          <div id="projects" className="py-24 relative">
+            <div
+              className="absolute inset-0 -z-10 skew-y-3 transform-gpu"
+              style={{ backgroundColor: "var(--md-sys-color-surface-container-low)" }}
+            ></div>
             <div>
-              <SectionHeading>Featured Projects</SectionHeading>
+              <SectionHeading>Security-Relevant Projects</SectionHeading>
+              <p
+                className="text-center max-w-2xl mx-auto mb-10"
+                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
+              >
+                Selected work in authentication, access control, cryptography and
+                audit-friendly data handling.
+              </p>
               <div className="flex justify-center mb-12">
                 <div
                   className="flex flex-wrap gap-2 p-2 shadow-md"
@@ -291,82 +373,6 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Education Section */}
-          <div id="education" className="py-20 relative">
-            <div
-              className="absolute inset-0 -z-10 -skew-y-3 transform-gpu"
-              style={{ backgroundColor: "var(--md-sys-color-surface-container-low)" }}
-            ></div>
-            <div>
-              <SectionHeading>Education & Certifications</SectionHeading>
-              <div className="relative mt-12">
-                <div
-                  className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 hidden md:block"
-                  style={{ backgroundColor: "var(--md-sys-color-primary)" }}
-                ></div>
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="md:col-start-1 md:row-start-1 md:mr-8 relative">
-                    <EducationCard degree="CompTIA Certifications" institution="CompTIA" period="2022 – Present">
-                      <div className="flex flex-wrap gap-4 mt-4">
-                        {[
-                          { src: "/AplusCertifiedCE.png", label: "CompTIA A+" },
-                          { src: "/NetworkPlusLogoCertifiedCE.png", label: "CompTIA Network+" },
-                          { src: "/SecurityPlusLogoCertifiedCE.png", label: "CompTIA Security+" },
-                        ].map(({ src, label }) => (
-                          <div key={label} className="flex items-center space-x-3">
-                            <Image src={src} alt={`${label} Badge`} width={40} height={40} />
-                            <span style={{ color: "var(--md-sys-color-on-surface-variant)" }}>{label}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </EducationCard>
-                    <div
-                      className="absolute top-10 right-0 transform translate-x-1/2 w-5 h-5 border-4 hidden md:block"
-                      style={{
-                        backgroundColor: "var(--md-sys-color-secondary)",
-                        borderColor: "var(--md-sys-color-background)",
-                      }}
-                    ></div>
-                  </div>
-
-                  <div className="md:col-start-2 md:row-start-2 md:ml-8 relative">
-                    <EducationCard
-                      degree="Bachelors of Science - Computer Science"
-                      institution="Farmingdale State College, New York, USA"
-                      period="2023 – 2025"
-                      gpa="3.8/4.0"
-                      highlights={["Dean's List 2023-2024", "Advanced Algorithms", "Software Engineering", "Data Structures"]}
-                    />
-                    <div
-                      className="absolute top-10 left-0 transform -translate-x-1/2 w-5 h-5 border-4 hidden md:block"
-                      style={{
-                        backgroundColor: "var(--md-sys-color-secondary)",
-                        borderColor: "var(--md-sys-color-background)",
-                      }}
-                    ></div>
-                  </div>
-
-                  <div className="md:col-start-1 md:row-start-3 md:mr-8 relative">
-                    <EducationCard
-                      degree="Associate of Science - Computer Science"
-                      institution="Suffolk County Community College, New York, USA"
-                      period="2021 – 2023"
-                      gpa="3.8/4.0"
-                      highlights={["President's List 2022", "Introduction to Programming", "Computer Architecture"]}
-                    />
-                    <div
-                      className="absolute top-10 right-0 transform translate-x-1/2 w-5 h-5 border-4 hidden md:block"
-                      style={{
-                        backgroundColor: "var(--md-sys-color-secondary)",
-                        borderColor: "var(--md-sys-color-background)",
-                      }}
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* Contact Section */}
           <div id="contact" className="py-24">
             <div>
@@ -374,8 +380,8 @@ const Home = () => {
               <div className="max-w-3xl mx-auto">
                 <div className="text-center mb-12">
                   <p className="mb-8 text-lg" style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
-                    Interested in collaborating or discussing innovative tech solutions?
-                    Feel free to reach out through any of these platforms.
+                    Hiring for a SOC analyst or security operations role? Reach out
+                    through any of these platforms.
                   </p>
 
                   <div className="flex justify-center space-x-8 mb-16">
@@ -425,10 +431,10 @@ const Home = () => {
                   style={{ backgroundColor: "var(--md-sys-color-surface-container)" }}
                 >
                   <h3 className="text-2xl font-bold mb-4" style={{ color: "var(--md-sys-color-primary)" }}>
-                    Ready to collaborate?
+                    Looking for a SOC analyst?
                   </h3>
                   <p className="mb-6" style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
-                    I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                    I&apos;m open to SOC analyst and security operations opportunities. Send a note and I&apos;ll get back to you.
                   </p>
                   <a
                     href="mailto:amaurysdlsm@gmail.com"
