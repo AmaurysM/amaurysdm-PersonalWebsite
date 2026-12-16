@@ -21,7 +21,7 @@ import { projects } from "./lib/projects";
 import { categoryLabels, skillCategories, skillIcons } from "./lib/skill-categories";
 
 // Projects with security relevance are shown first. Anything not listed keeps its original order after these.
-const PROJECT_PRIORITY = ["Java Blockchain", "Line Trainer", "Voronoi"];
+const PROJECT_PRIORITY = ["Line Trainer", "Voronoi", "Line Tracker"];
 
 const projectRank = (title: string) => {
   const index = PROJECT_PRIORITY.findIndex((name) => title.includes(name));

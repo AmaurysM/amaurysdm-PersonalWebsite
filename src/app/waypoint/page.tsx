@@ -106,7 +106,7 @@ export default function NataTrainer() {
                 >
                     Return
                 </div>
-                <div className="px-3 sm:px-4">Line Trainer</div>
+                <div className="px-3 sm:px-4">Waypoint</div>
             </div>
 
             {/* Hero section */}
@@ -122,7 +122,7 @@ export default function NataTrainer() {
                         </div>
 
                         <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white">
-                            Line Trainer
+                            Waypoint
                         </h1>
 
                         <p className="text-base sm:text-lg lg:text-xl text-slate-400 max-w-lg leading-relaxed">
@@ -163,7 +163,7 @@ export default function NataTrainer() {
                                     loading="lazy"
                                     referrerPolicy="no-referrer"
                                     sandbox="allow-scripts allow-same-origin"
-                                    title="Line Trainer Platform Preview"
+                                    title="Waypoint Platform Preview"
                                 />
                             </div>
                         </div>
@@ -816,7 +816,7 @@ export default function NataTrainer() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-8">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 sm:gap-4">
                         <div>
-                            <h3 className="text-xl sm:text-2xl font-bold text-white mb-0.5 sm:mb-1">Line Trainer</h3>
+                            <h3 className="text-xl sm:text-2xl font-bold text-white mb-0.5 sm:mb-1">Waypoint</h3>
                             <p className="text-xs sm:text-sm text-slate-400">
                                 Aviation training management for the National Air Transportation Association
                             </p>

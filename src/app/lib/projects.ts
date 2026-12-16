@@ -31,7 +31,7 @@ export const projects: Project[] = [
     image: "/voronoi-logo.svg",
   },
   {
-    title: "Line Trainer",
+    title: "Waypoint",
     description:
       "Comprehensive training management system for National Air Transportation Association, enabling organizations to track certifications, manage modules, and facilitate digital sign-offs.",
     features: [
@@ -52,8 +52,9 @@ export const projects: Project[] = [
       "Resend",
       "Tailwind CSS",
     ],
-    githubLink: "https://github.com/AmaurysM/nata-trainer",
-    showcaseLink: "/nata-trainer",
+    githubLink: "https://github.com/AmaurysM/NATA-Training",
+    otherLink: "https://waypoint.amaurysdelossantos.com",
+    showcaseLink: "/waypoint",
     category: "web",
     featured: true,
     image: "/linetrainer-logo.svg",
