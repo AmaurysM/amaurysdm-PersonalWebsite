@@ -18,6 +18,7 @@ const ProjectItem = ({ project }: { project: Project }) => {
     otherLink,
     isInternalLink = false,
     featured,
+    siteLink,
     image,
     category,
     invertOnTheme = false,
@@ -171,6 +172,23 @@ const ProjectItem = ({ project }: { project: Project }) => {
               {isInternalLink ? "View Project" : "Live Demo"}
             </LinkComponent>
           )}
+
+          {siteLink && (
+            <LinkComponent
+              href={siteLink}
+              {...(!isInternalLink ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center px-4 py-2 text-sm font-medium gap-2 transition-colors duration-200"
+              style={{
+                backgroundColor: "var(--md-sys-color-secondary-container)",
+                color: "var(--md-sys-color-on-secondary-container)",
+              }}
+            >
+              <FaExternalLinkAlt className="w-4 h-4" />
+              View Site
+            </LinkComponent>
+          )}
+          
         </div>
       </div>
     </div>

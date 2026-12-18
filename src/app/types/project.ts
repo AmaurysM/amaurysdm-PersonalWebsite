@@ -6,6 +6,7 @@ export type Project = {
   features: string[];
   technologies: string[];
   githubLink: string;
+  siteLink?: string;
   otherLink?: string;
   isInternalLink?: boolean;
   showcaseLink?: string;
