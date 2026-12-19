@@ -1,0 +1,17 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<!-- Created using Krita: https://krita.org -->
+<svg xmlns="http://www.w3.org/2000/svg" 
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:krita="http://krita.org/namespaces/svg/krita"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    width="211.68pt"
+    height="127.68pt"
+    viewBox="0 0 211.68 127.68">
+<defs/>
+<g id="group0" transform="translate(-0.0206250000006207, 0.104999999998498)" fill="none">
+  <path id="shape0" transform="translate(-50.619375, -79.4249999999978)" fill="#f2fc24" fill-rule="evenodd" stroke="#f2fc24" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" d="M73.8 206.52C108.698 170.89 134.453 156.307 156.69 149.82C171.492 145.222 190.535 142.618 213.818 142.007C226.506 142.061 242.518 142.088 261.855 142.088L261.855 144.015C246.155 143.929 233.013 144.025 222.431 144.303C206.839 145.047 193.115 146.866 181.26 149.76C162.825 154.898 160.832 157.24 153.09 160.56C130.24 173.123 119.864 189.845 108.9 206.37Z" sodipodi:nodetypes="cccccccccc"/>
+  <path id="shape1" transform="translate(-50.619375, -79.4249999999978)" fill="#ffffff" fill-rule="evenodd" stroke="#ffffff" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" d="M153.619 173.306L191.76 173.28L212.153 206.393L250.339 206.404L216.337 149.797C189.674 151.104 168.768 158.94 153.619 173.306" sodipodi:nodetypes="cccccc"/>
+  <path id="shape2" transform="translate(-50.619375, -79.4249999999978)" fill="#ffffff" fill-rule="evenodd" stroke="#ffffff" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2" d="M50.6194 206.396L127.676 79.425L173.554 79.425L208.496 137.768L171.36 137.76L150.829 102.589L120.6 154.185C98.2517 168.407 77.2592 183.904 54.24 206.407Z" sodipodi:nodetypes="ccccccccc"/>
+ </g>
+</svg>

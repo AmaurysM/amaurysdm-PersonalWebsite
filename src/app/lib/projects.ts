@@ -57,7 +57,7 @@ export const projects: Project[] = [
     showcaseLink: "/waypoint",
     category: "web",
     featured: true,
-    image: "/linetrainer-logo.svg",
+    image: "/waypoint-icon.svg",
   },
   {
     title: "Apron",
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     showcaseLink: "/line-tracker",
     category: "web",
     featured: true,
-    //image: "/linetracker-logo.svg"
+    image: "/apron-icon.svg"
   },
   {
     title: "Stock Trading Platform",
