@@ -60,7 +60,7 @@ export const projects: Project[] = [
     image: "/linetrainer-logo.svg",
   },
   {
-    title: "Line Tracker",
+    title: "Apron",
     description:
       "Single-page operational web app for tracking aircraft ground services in real time, built specifically for airport ramp and line service teams.",
     features: [

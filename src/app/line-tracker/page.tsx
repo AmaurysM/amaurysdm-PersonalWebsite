@@ -25,7 +25,7 @@ export default function LineTrackerLanding() {
                 >
                     Return
                 </div>
-                <div className="px-3 sm:px-4">Line Tracker</div>
+                <div className="px-3 sm:px-4">Apron</div>
             </div>
 
             {/* Hero */}
@@ -41,7 +41,7 @@ export default function LineTrackerLanding() {
                         </div>
 
                         <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white">
-                            Line Tracker
+                            Apron
                         </h1>
 
                         <p className="text-base sm:text-lg lg:text-xl text-slate-400 max-w-lg leading-relaxed">
@@ -269,7 +269,7 @@ export default function LineTrackerLanding() {
                             Shared Across Your Team
                         </h2>
                         <p className="text-sm sm:text-base lg:text-lg text-slate-400 leading-relaxed max-w-lg">
-                            Line Tracker shares its authentication and user database with NATA Trainer.
+                            Apron shares its authentication and user database with NATA Trainer.
                             If your team already has accounts there, they can log in here instantly — no separate sign-up required.
                         </p>
                         <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-lg">
@@ -320,7 +320,7 @@ export default function LineTrackerLanding() {
                             </div>
                         ))}
                         <p className="text-[0.6rem] sm:text-xs text-slate-600 pt-2">
-                            Roles are inherited from NATA Trainer and cannot be set independently in Line Tracker.
+                            Roles are inherited from NATA Trainer and cannot be set independently in Apron.
                         </p>
                     </div>
                 </div>
@@ -790,7 +790,7 @@ export default function LineTrackerLanding() {
                     </h2>
                     <div className="max-w-3xl">
                         <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-4 sm:mb-6">
-                            Line Tracker is built to match real ramp workflows, minimize clicks,
+                            Apron is built to match real ramp workflows, minimize clicks,
                             stay readable at a glance, and never lose operational data.
                         </p>
                         <div className="border-l-2 border-emerald-500/50 pl-4 sm:pl-6">
@@ -807,7 +807,7 @@ export default function LineTrackerLanding() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-8">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 sm:gap-4">
                         <div>
-                            <h3 className="text-xl sm:text-2xl font-bold text-white mb-0.5 sm:mb-1">Line Tracker</h3>
+                            <h3 className="text-xl sm:text-2xl font-bold text-white mb-0.5 sm:mb-1">Apron</h3>
                             <p className="text-xs sm:text-sm text-slate-400">
                                 Aircraft ground service tracking for airport ramp operations
                             </p>
